@@ -31,6 +31,15 @@ def get_printed_name(author: str, print_names: bool) -> str:
 
 	return printed_name
 
+def get_changes_list(author_changes: list) -> list:
+	changes = list()
+	change_dictionary: dict
+	for change_dictionary in author_changes:
+		change: str = list(change_dictionary.values())[0]
+		changes.append(change)
+		
+	return changes
+
 def valid_file(path):
 	if not os.path.isfile(path):
 		raise argparse.ArgumentTypeError(f"{path} is not a valid file")
@@ -66,10 +75,7 @@ def read_yaml(print_dates: bool = False,
 			if printed_name not in changelog[printed_date]:
 				changelog[printed_date][printed_name] = list()
 
-			for changes_dictionary in yaml_file[date][author]:
-				changes = changes_dictionary.values()
-				for item in changes:
-					changelog[printed_date][printed_name].append(item)
+			changelog[printed_date][printed_name].extend(get_changes_list(yaml_file[date][author]))
 		
 	return changelog
 
