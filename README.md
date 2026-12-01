@@ -30,3 +30,15 @@ This repo comes with a `launch.json` file configured with 6 launch configuration
 | -n, --name| Optional, whether the changes should be sorted by author. Defaults to false. |
 | -o OUTPUT_FILE, --output-file OUTPUT_FILE| Optional, the name of the output file. Can be a path to a folder too. Defaults to the current directory. |
 | input_file| Required, the path to the original changelog file.  |
+
+## Auto-contributor name formatting
+
+You can automatically format your contributor names from the input file for the changelog. This is useful if the contributors have forgot to change their name in their PR, or for whatever reason you want to use a different name for a given person.
+
+To do it, you must create a `contributors.csv` file with a format of `original_name,name_you_want`, like so:
+
+```
+Phantastic-Swan,Swan
+```
+
+This will make it so that all contributions made by `Phantastic-Swan` are listed under the `Swan` author.

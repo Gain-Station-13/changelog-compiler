@@ -3,6 +3,34 @@ import argparse
 import os
 from datetime import datetime
 
+def get_contributor_names() -> dict:
+	filename = "contributors.csv"
+	if not os.path.isfile(filename):
+		return {}
+
+	contributors: dict = {}
+
+	with open(filename) as file:
+		csv = file.readlines()
+		for line in csv:
+			values = line.split(",")
+			if (len(values) > 1):
+				contributors[values[0]] = "".join(values[1].rstrip('\n'))
+
+	return contributors
+
+def get_printed_name(author: str, print_names: bool) -> str:
+	contributor_names: dict = get_contributor_names()
+
+	printed_name = "all_authors"
+
+	if print_names:
+		printed_name = author
+		if author in contributor_names:
+			printed_name = contributor_names[author]
+
+	return printed_name
+
 def valid_file(path):
 	if not os.path.isfile(path):
 		raise argparse.ArgumentTypeError(f"{path} is not a valid file")
@@ -33,10 +61,7 @@ def read_yaml(print_dates: bool = False,
 			changelog[printed_date] = dict()
 
 		for author in yaml_file[date]:
-			if print_names:
-				printed_name = author
-			else:
-				printed_name = "all_authors"
+			printed_name = get_printed_name(author, print_names)
 			
 			if printed_name not in changelog[printed_date]:
 				changelog[printed_date][printed_name] = list()
